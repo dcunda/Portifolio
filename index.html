@@ -361,7 +361,7 @@
 
         /* 03. Projetos */
         .projects-grid { display: grid; grid-template-columns: 1fr; gap: 28px; max-width: 1100px; margin: 0 auto; }
-        .projects-grid > div { display: flex; }
+        .projects-grid > div { display: flex; min-width: 0; }
         .project { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
         .project__accent { position: absolute; top: 0; left: 0; z-index: 2; width: 3px; height: 100%; background: linear-gradient(to bottom, var(--cyan), var(--purple)); }
         .browser {
@@ -374,7 +374,7 @@
         .browser__bar i:first-child { background: rgba(0, 243, 255, .65); }
         .browser__url {
             flex: 1; min-width: 0; height: 20px; margin-left: 8px; padding: 0 10px;
-            display: flex; align-items: center; border-radius: 6px; background: rgba(255, 255, 255, .05);
+            line-height: 20px; border-radius: 6px; background: rgba(255, 255, 255, .05);
             font-family: var(--mono); font-size: .68rem; color: var(--gray-400);
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
@@ -428,7 +428,7 @@
         .status--dev .status__dot { background: #fbbf24; animation-name: ping-amber; }
         @keyframes ping-amber { 0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, .55); } 70%, 100% { box-shadow: 0 0 0 9px rgba(251, 191, 36, 0); } }
 
-        /* Card largo (Mandato): ocupa a linha toda; no desktop, prévia à esquerda e texto à direita */
+        /* Card largo: ocupa a linha toda; no desktop, prévia à esquerda e texto à direita */
         .projects-grid > .project-wrap--wide { grid-column: 1 / -1; }
         @media (min-width: 900px) {
             .project--wide { flex-direction: row; }
@@ -540,6 +540,12 @@
             .js .tl-item--right[data-reveal] { transform: translate3d(48px, 0, 0); }
             .js .tl-item--left[data-reveal] { transform: translate3d(-48px, 0, 0); }
             .js .tl-item[data-reveal].is-in { transform: none; }
+        }
+        @media (min-width: 768px) and (max-width: 959px) {
+            .skills-grid { gap: 16px; }
+            .skill-card { padding: 28px 12px; }
+            .skill-card h3 { font-size: 1.25rem; }
+            .skill-card li { font-size: .9375rem; }
         }
         @media (min-width: 640px) {
             .contact__list { flex-direction: row; flex-wrap: wrap; }
@@ -663,7 +669,7 @@
                         <div class="about__glow" aria-hidden="true"></div>
                         <h2 class="section-title about__title"><span class="num">01.</span> Sobre Mim</h2>
                         <p class="about__text">
-                            Tenho 21 anos, sou Técnico em Informática para Internet e atualmente curso <strong>Análise e Desenvolvimento de Sistemas</strong>. Sou curioso, ágil e gosto de aprender com a prática. Me destaco por ser criativo, tranquilo e por trabalhar muito bem em equipe. Busco sempre colocar em prática meus conhecimentos em programação, banco de dados e aplicar soluções inovadoras na área de TI.
+                            <span id="idade"></span>Sou Técnico em Informática para Internet e atualmente curso <strong>Análise e Desenvolvimento de Sistemas</strong>. Sou curioso, ágil e gosto de aprender com a prática. Me destaco por ser criativo, tranquilo e por trabalhar muito bem em equipe. Busco sempre colocar em prática meus conhecimentos em programação, banco de dados e aplicar soluções inovadoras na área de TI.
                         </p>
                     </div>
                 </div>
@@ -682,7 +688,7 @@
                             </div>
                             <h3>Desenvolvimento</h3>
                             <ul>
-                                <li>HTML, CSS, JavaScript</li>
+                                <li>JavaScript</li>
                                 <li>Python, PHP</li>
                                 <li>Android Studio</li>
                                 <li class="mono">Git / GitHub</li>
@@ -699,6 +705,7 @@
                                 <li>Linux e Windows</li>
                                 <li>Redes e Servidores</li>
                                 <li>Manutenção de Hardware</li>
+                                <li class="mono">Cybersegurança</li>
                             </ul>
                         </article>
                     </div>
@@ -712,6 +719,7 @@
                                 <li>SQL (MySQL e PostgreSQL)</li>
                                 <li>Power BI</li>
                                 <li>Inteligência Artificial</li>
+                                <li class="mono">Machine Learning</li>
                             </ul>
                         </article>
                     </div>
@@ -723,10 +731,10 @@
         <div class="marquee" aria-hidden="true">
             <div class="marquee__track">
                 <div class="marquee__group">
-                    <span>HTML</span><i></i><span>CSS</span><i></i><span>JavaScript</span><i></i><span>Python</span><i></i><span>PHP</span><i></i><span>Android Studio</span><i></i><span>Git</span><i></i><span>GitHub</span><i></i><span>Linux</span><i></i><span>Windows</span><i></i><span>Redes</span><i></i><span>Servidores</span><i></i><span>MySQL</span><i></i><span>PostgreSQL</span><i></i><span>Power BI</span><i></i><span>Inteligência Artificial</span><i></i>
+                    <span>JavaScript</span><i></i><span>Python</span><i></i><span>PHP</span><i></i><span>Android Studio</span><i></i><span>Git</span><i></i><span>GitHub</span><i></i><span>Linux</span><i></i><span>Windows</span><i></i><span>Redes</span><i></i><span>Servidores</span><i></i><span>Cybersegurança</span><i></i><span>MySQL</span><i></i><span>PostgreSQL</span><i></i><span>Power BI</span><i></i><span>Inteligência Artificial</span><i></i><span>Machine Learning</span><i></i>
                 </div>
                 <div class="marquee__group">
-                    <span>HTML</span><i></i><span>CSS</span><i></i><span>JavaScript</span><i></i><span>Python</span><i></i><span>PHP</span><i></i><span>Android Studio</span><i></i><span>Git</span><i></i><span>GitHub</span><i></i><span>Linux</span><i></i><span>Windows</span><i></i><span>Redes</span><i></i><span>Servidores</span><i></i><span>MySQL</span><i></i><span>PostgreSQL</span><i></i><span>Power BI</span><i></i><span>Inteligência Artificial</span><i></i>
+                    <span>JavaScript</span><i></i><span>Python</span><i></i><span>PHP</span><i></i><span>Android Studio</span><i></i><span>Git</span><i></i><span>GitHub</span><i></i><span>Linux</span><i></i><span>Windows</span><i></i><span>Redes</span><i></i><span>Servidores</span><i></i><span>Cybersegurança</span><i></i><span>MySQL</span><i></i><span>PostgreSQL</span><i></i><span>Power BI</span><i></i><span>Inteligência Artificial</span><i></i><span>Machine Learning</span><i></i>
                 </div>
             </div>
         </div>
@@ -740,6 +748,34 @@
                 <h2 class="section-title section-title--center" data-reveal><span class="num">03.</span> Projetos em Destaque</h2>
 
                 <div class="projects-grid">
+                    <!-- RainPOA -->
+                    <div class="project-wrap--wide" data-reveal>
+                        <article class="glass-card project project--wide" data-tilt>
+                            <span class="project__accent" aria-hidden="true"></span>
+                            <div class="browser" aria-hidden="true">
+                                <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url">rainpoa-production.up.railway.app</span></div>
+                                <div class="browser__view" style="--a1:rgba(0,243,255,.32);--a2:rgba(0,102,255,.4)">
+                                    <span class="browser__scan"></span>
+                                    <span class="browser__word">RainPOA</span>
+                                    <img class="browser__shot is-loaded" src="rainpoa.png" alt="" loading="lazy" decoding="async">
+                                </div>
+                            </div>
+                            <div class="project__body">
+                                <div class="project__head">
+                                    <h3 class="project__title">RainPOA</h3>
+                                    <span class="status"><span class="status__dot"></span>Online</span>
+                                </div>
+                                <p class="project__desc">
+                                    Painel experimental em Node.js que combina medições dos rios com previsões de chuva e vento para estimar o risco de cheia do Guaíba em Porto Alegre nos próximos cinco dias.
+                                </p>
+                                <a href="https://rainpoa-production.up.railway.app/" target="_blank" rel="noopener" class="project__link">
+                                    <span>Abrir painel</span><span class="sr-only"> do RainPOA</span>
+                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+
                     <!-- Projeto Sara -->
                     <div data-reveal>
                         <article class="glass-card project" data-tilt>
@@ -908,6 +944,18 @@
         const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
         const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
         const TAU = Math.PI * 2;
+
+        /* ---------- Idade no fuso de Porto Alegre ---------- */
+        const nascimento = { ano: 2005, mes: 6, dia: 15 };
+        const hoje = new Intl.DateTimeFormat('pt-BR', {
+            timeZone: 'America/Sao_Paulo', year: 'numeric', month: 'numeric', day: 'numeric'
+        }).formatToParts(new Date());
+        const { year: ano, month: mes, day: dia } = Object.fromEntries(
+            hoje.filter(p => p.type !== 'literal').map(p => [p.type, Number(p.value)])
+        );
+        const antesDoAniversario = mes < nascimento.mes || (mes === nascimento.mes && dia < nascimento.dia);
+        const idade = ano - nascimento.ano - (antesDoAniversario ? 1 : 0);
+        $('#idade').textContent = `Tenho ${idade} anos. `;
 
         /* ---------- Um único loop de animação para tudo ---------- */
         const tasks = new Set();
