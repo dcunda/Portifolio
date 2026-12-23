@@ -315,6 +315,7 @@
         .about__glow { position: absolute; top: 0; right: 0; width: 128px; height: 128px; border-radius: 50%; background: rgba(0, 243, 255, .1); filter: blur(40px); pointer-events: none; }
         .about__title { margin-bottom: 24px; }
         .about__text { position: relative; font-size: 1.125rem; font-weight: 300; line-height: 1.75; color: var(--gray-300); }
+        .about__text + .about__text { margin-top: 1em; }
         .about__text strong { color: #fff; font-weight: 600; }
 
         /* 02. Skills */
@@ -669,7 +670,13 @@
                         <div class="about__glow" aria-hidden="true"></div>
                         <h2 class="section-title about__title"><span class="num">01.</span> Sobre Mim</h2>
                         <p class="about__text">
-                            <span id="idade"></span>Sou Técnico em Informática para Internet e atualmente curso <strong>Análise e Desenvolvimento de Sistemas</strong>. Sou curioso, ágil e gosto de aprender com a prática. Me destaco por ser criativo, tranquilo e por trabalhar muito bem em equipe. Busco sempre colocar em prática meus conhecimentos em programação, banco de dados e aplicar soluções inovadoras na área de TI.
+                            <span id="idade">Sou</span> formado em <strong>Análise e Desenvolvimento de Sistemas</strong> e técnico em <strong>Informática para Internet</strong>.
+                        </p>
+                        <p class="about__text">
+                            Atuo como Analista de Suporte, com experiência em administração de redes, servidores, ambientes Linux e Windows e manutenção de sistemas. Também desenvolvo aplicações web e projetos envolvendo bancos de dados, análise de dados e inteligência artificial.
+                        </p>
+                        <p class="about__text">
+                            Sou curioso, ágil e criativo. Gosto de resolver problemas, trabalhar em equipe e aprender na prática.
                         </p>
                     </div>
                 </div>
@@ -955,7 +962,7 @@
         );
         const antesDoAniversario = mes < nascimento.mes || (mes === nascimento.mes && dia < nascimento.dia);
         const idade = ano - nascimento.ano - (antesDoAniversario ? 1 : 0);
-        $('#idade').textContent = `Tenho ${idade} anos. `;
+        $('#idade').textContent = `Tenho ${idade} anos, sou`;
 
         /* ---------- Um único loop de animação para tudo ---------- */
         const tasks = new Set();
